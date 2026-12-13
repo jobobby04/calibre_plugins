@@ -45,7 +45,7 @@ This set of scripts will allow you to convert most .doc files to .docx. But you 
 3. Disable all Metadata sources other than EkaPortalPlugin<br>
 ![Disable all Metadata sources](./.tutorial/3.png)
 4. This step is an optional one, one that is required if the book is private or contains tags that are hidden from public viewing.
-Select EkaPortalPlugin and select `Configure selected source`. After that, get your Eka portal SID cookie from our browser. This is a temporary cookie that lasts for a short amount of time, so you will need to configure it again if you need it. Input it in the field and press `Save`.<br>
+Select EkaPortalPlugin and select `Configure selected source`. After that, get your Eka's Portal autologin cookies from your browser: open DevTools (F12), go to Application/Storage -> Cookies -> https://aryion.com, and copy the values of `phpbb3_rl7a3_k` (autologin key) and `phpbb3_rl7a3_u` (user ID). Unlike the session SID cookie, these last as long as your login does, so you won't need to configure them again. Input them in the fields and press `Save`.<br>
 ![Download metadata and covers](./.tutorial/4.png)
 5. Close and select `Download only metadata`<br>
 ![Download metadata and covers](./.tutorial/5.png)

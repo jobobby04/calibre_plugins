@@ -22,10 +22,12 @@ from calibre_plugins.ekaportal.common_icons import get_icon
 from calibre_plugins.ekaportal.common_widgets import ReadOnlyTableWidgetItem
 
 STORE_NAME = 'Options'
-KEY_SID = 'sid'
+KEY_K = 'k'
+KEY_U = 'u'
 
 DEFAULT_STORE_VALUES = {
-    KEY_SID: '',
+    KEY_K: '',
+    KEY_U: '',
 }
 
 # This is where all preferences for this plugin will be stored
@@ -77,16 +79,25 @@ class ConfigWidget(DefaultConfigWidget):
         other_group_box_layout = QVBoxLayout()
         other_group_box.setLayout(other_group_box_layout)
 
-        self.sid_label = QLabel('Your portal SID cookie (get the \'phpbb3_rl7a3_sid\' value):', self)
-        other_group_box_layout.addWidget(self.sid_label)
+        self.k_label = QLabel('Your Eka\'s Portal autologin key (the \'phpbb3_rl7a3_k\' cookie value):', self)
+        other_group_box_layout.addWidget(self.k_label)
 
-        self.sid_input = QLineEdit(self)
-        self.sid_input.setText(c.get(KEY_SID, ''))
-        self.sid_input.setToolTip('Enter your SID value for authentication')
-        other_group_box_layout.addWidget(self.sid_input)
+        self.k_input = QLineEdit(self)
+        self.k_input.setText(c.get(KEY_K, ''))
+        self.k_input.setToolTip('Autologin key cookie for authenticating with Eka\'s Portal')
+        other_group_box_layout.addWidget(self.k_input)
+
+        self.u_label = QLabel('Your Eka\'s Portal user ID (the \'phpbb3_rl7a3_u\' cookie value):', self)
+        other_group_box_layout.addWidget(self.u_label)
+
+        self.u_input = QLineEdit(self)
+        self.u_input.setText(c.get(KEY_U, ''))
+        self.u_input.setToolTip('User ID cookie for authenticating with Eka\'s Portal')
+        other_group_box_layout.addWidget(self.u_input)
 
     def commit(self):
         DefaultConfigWidget.commit(self)
         new_prefs = {}
-        new_prefs[KEY_SID] = unicode(self.sid_input.text()).strip()
+        new_prefs[KEY_K] = unicode(self.k_input.text()).strip()
+        new_prefs[KEY_U] = unicode(self.u_input.text()).strip()
         plugin_prefs[STORE_NAME] = new_prefs

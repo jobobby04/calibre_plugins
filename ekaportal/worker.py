@@ -42,16 +42,25 @@ class Worker(Thread): # Get details
             request = self.url
             try:
                 import calibre_plugins.ekaportal.config as cfg
-                cookie = cfg.get_plugin_pref(cfg.STORE_NAME, cfg.KEY_SID)
+                key = cfg.get_plugin_pref(cfg.STORE_NAME, cfg.KEY_K)
+                uid = cfg.get_plugin_pref(cfg.STORE_NAME, cfg.KEY_U)
             except:
-                cookie = None
-            if cookie:
-                request = Request(self.url, headers={'Cookie': 'phpbb3_rl7a3_sid=%r'%cookie})
+                key = uid = None
+            cookies = []
+            if key:
+                cookies.append('phpbb3_rl7a3_k=%s' % key)
+            if uid:
+                cookies.append('phpbb3_rl7a3_u=%s' % uid)
+            if cookies:
+                request = Request(self.url, headers={'Cookie': '; '.join(cookies)})
             raw = self.browser.open_novisit(request, timeout=self.timeout).read().strip()
         except Exception as e:
-            if callable(getattr(e, 'getcode', None)) and \
-                    e.getcode() == 404:
+            code = e.getcode() if callable(getattr(e, 'getcode', None)) else None
+            if code == 404:
                 self.log.error('URL malformed: %r'%self.url)
+                return
+            if code == 401:
+                self.log.error('Eka\'s Portal requires login (HTTP 401). Check your autologin key and user ID in the EkaPortalPlugin settings.')
                 return
             attr = getattr(e, 'args', [None])
             attr = attr if attr else [None]
